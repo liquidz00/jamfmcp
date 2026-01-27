@@ -199,8 +199,10 @@ async def search_computers(
 
     filter_expression = None
     if identifier:
+        # Jamf Pro Inventory API filter fields are case-sensitive.
+        # Valid fields include `general.name` and `hardware.serialNumber`.
         filter_expression = FilterField("general.name").eq(identifier) | FilterField(
-            "hardware.SerialNumber"
+            "hardware.serialNumber"
         ).eq(identifier)
 
     try:
